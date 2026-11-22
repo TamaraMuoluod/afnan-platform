@@ -7,6 +7,12 @@ const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  console.error("JWT_SECRET is missing or too short. Check backend/.env");
+  process.exit(1);
+}
 
 const app = express();
 
@@ -18,6 +24,8 @@ app.use(rateLimit({ windowMs: 15 * 60 * 1000, limit: 300 }));
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
+
+app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 5000;
 

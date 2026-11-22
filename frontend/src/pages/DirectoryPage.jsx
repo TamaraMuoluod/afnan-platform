@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import FancySelect from "../components/FancySelect.jsx";
 import { specializations, governorates, anbarAreas } from "../data/options.js";
-import { sampleEngineers } from "../data/sampleEngineers.js";
+
+// فاضية لحد ما نربط الباك إند ونجيب المهندسين المعتمدين من قاعدة البيانات
+const engineers = [];
 
 export default function DirectoryPage() {
   const { t, lang } = useLanguage();
@@ -49,7 +51,7 @@ export default function DirectoryPage() {
     })),
   ];
 
-  const results = sampleEngineers.filter(
+  const results = engineers.filter(
     (e) =>
       (filters.governorate === "all" || e.governorate === filters.governorate) &&
       (filters.area === "all" || e.area === filters.area) &&
