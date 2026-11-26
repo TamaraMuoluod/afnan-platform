@@ -12,7 +12,32 @@
     "showcase": "Our Work",
     "follow": "Follow us",
     "contact": "Contact us",
-    "login": "Log in"
+    "login": "Log in",
+    "logout": "Log out"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "Incorrect email or password",
+    "TOO_MANY_ATTEMPTS": "Too many attempts, please try again shortly",
+    "ACCOUNT_SUSPENDED": "This account is suspended",
+    "SERVER_ERROR": "Something went wrong, please try again",
+    "NETWORK_ERROR": "Something went wrong, please try again",
+    "INVALID_NAME": "Enter your full four-part name",
+    "INVALID_PHONE": "Invalid mobile number",
+    "INVALID_EMAIL": "Invalid email address",
+    "WEAK_PASSWORD": "Password must be at least 8 characters",
+    "INVALID_BIRTHDATE": "Invalid date of birth",
+    "INVALID_GOVERNORATE": "Choose a governorate and an area",
+    "INVALID_AREA": "Choose a governorate and an area",
+    "INVALID_SPECIALIZATION": "Choose a specialization and a sub-specialization",
+    "INVALID_SUBSPECIALIZATION": "Choose a specialization and a sub-specialization",
+    "INVALID_EXPERIENCE": "Invalid years of experience",
+    "INVALID_ABOUT": "The about text is too long",
+    "INVALID_ADDRESS": "Enter your detailed address",
+    "EMAIL_EXISTS": "This email is already registered"
+  },
+  "signup": {
+    "clientSuccess": "Your account has been created, you can log in now",
+    "engineerSuccess": "Your account has been created and will appear to clients after admin approval"
   },
   "follow": {
     "videos": "Afnan videos",

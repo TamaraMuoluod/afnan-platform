@@ -1,0 +1,25 @@
+export const ERROR_CODES = [
+  "INVALID_CREDENTIALS",
+  "TOO_MANY_ATTEMPTS",
+  "ACCOUNT_SUSPENDED",
+  "SERVER_ERROR",
+  "NETWORK_ERROR",
+  "INVALID_NAME",
+  "INVALID_PHONE",
+  "INVALID_EMAIL",
+  "WEAK_PASSWORD",
+  "INVALID_BIRTHDATE",
+  "INVALID_GOVERNORATE",
+  "INVALID_AREA",
+  "INVALID_SPECIALIZATION",
+  "INVALID_SUBSPECIALIZATION",
+  "INVALID_EXPERIENCE",
+  "INVALID_ABOUT",
+  "INVALID_ADDRESS",
+  "EMAIL_EXISTS",
+];
+
+// أي رمز غير معروف يتحول لرسالة عامة
+export function toErrorCode(err) {
+  return ERROR_CODES.includes(err && err.code) ? err.code : "SERVER_ERROR";
+}

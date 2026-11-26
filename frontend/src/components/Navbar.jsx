@@ -1,10 +1,18 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const { t, toggleLanguage } = useLanguage();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const onLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   const links = [
     { to: "/", label: t("nav.home") },
@@ -36,9 +44,20 @@ export default function Navbar() {
           <button onClick={toggleTheme} className={btn}>
             {theme === "light" ? "🌙" : "☀️"}
           </button>
-          <NavLink to="/auth" className={btn}>
-            {t("nav.login")}
-          </NavLink>
+          {user ? (
+            <>
+              <span className="hidden sm:inline text-sm text-gray-700 dark:text-gray-300">
+                {user.fullName.split(" ")[0]}
+              </span>
+              <button onClick={onLogout} className={btn}>
+                {t("nav.logout")}
+              </button>
+            </>
+          ) : (
+            <NavLink to="/login" className={btn}>
+              {t("nav.login")}
+            </NavLink>
+          )}
         </div>
 
         <div className="order-3 w-full md:order-none md:w-auto flex gap-5 overflow-x-auto">

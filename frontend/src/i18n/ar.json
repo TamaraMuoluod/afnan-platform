@@ -8,11 +8,36 @@
   "nav": {
     "home": "الرئيسية",
     "engineers": "المهندسون",
-    "chatbot": "أفنان AI",
+    "chatbot": " أفنان AI ",
     "showcase": "إنجازاتنا",
     "follow": "تابعنا",
     "contact": "تواصل معنا",
-    "login": "تسجيل الدخول"
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "TOO_MANY_ATTEMPTS": "محاولات كثيرة، حاول مرة أخرى بعد قليل",
+    "ACCOUNT_SUSPENDED": "هذا الحساب موقوف",
+    "SERVER_ERROR": "حدث خطأ، حاول مرة أخرى",
+    "NETWORK_ERROR": "حدث خطأ، حاول مرة أخرى",
+    "INVALID_NAME": "اكتب اسمك الرباعي كاملاً",
+    "INVALID_PHONE": "رقم الموبايل غير صحيح",
+    "INVALID_EMAIL": "البريد الإلكتروني غير صحيح",
+    "WEAK_PASSWORD": "كلمة المرور يجب ألا تقل عن 8 أحرف",
+    "INVALID_BIRTHDATE": "تاريخ الميلاد غير صحيح",
+    "INVALID_GOVERNORATE": "اختر المحافظة والمنطقة",
+    "INVALID_AREA": "اختر المحافظة والمنطقة",
+    "INVALID_SPECIALIZATION": "اختر الاختصاص والتخصص الدقيق",
+    "INVALID_SUBSPECIALIZATION": "اختر الاختصاص والتخصص الدقيق",
+    "INVALID_EXPERIENCE": "سنوات الخبرة غير صحيحة",
+    "INVALID_ABOUT": "النبذة طويلة جداً",
+    "INVALID_ADDRESS": "اكتب عنوانك بالتفصيل",
+    "EMAIL_EXISTS": "هذا البريد الإلكتروني مسجّل من قبل"
+  },
+  "signup": {
+    "clientSuccess": "تم إنشاء حسابك، يمكنك تسجيل الدخول الآن",
+    "engineerSuccess": "تم إنشاء حسابك، وسيظهر للعملاء بعد موافقة الإدارة"
   },
   "follow": {
     "videos": "فيديوهات أفنان",

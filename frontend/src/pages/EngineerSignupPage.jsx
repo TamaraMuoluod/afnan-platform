@@ -1,5 +1,8 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { api } from "../api.js";
+import { toErrorCode } from "../errors.js";
 import FancySelect from "../components/FancySelect.jsx";
 import BirthDateField from "../components/BirthDateField.jsx";
 import PhotoField from "../components/PhotoField.jsx";
@@ -28,6 +31,9 @@ const inputClass =
 export default function EngineerSignupPage() {
   const { t, lang } = useLanguage();
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorCode, setErrorCode] = useState("");
+  const [done, setDone] = useState(false);
   const [form, setForm] = useState({
     fullName: "",
     birthDate: "",
@@ -74,9 +80,50 @@ export default function EngineerSignupPage() {
   const pickSpecialization = (id) =>
     setForm({ ...form, specialization: id, subSpecialization: "" });
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+    setErrorCode("");
+    setLoading(true);
+    try {
+      await api("/auth/register/engineer", {
+        method: "POST",
+        body: {
+          fullName: form.fullName,
+          birthDate: form.birthDate,
+          phone: form.phone,
+          email: form.email,
+          password: form.password,
+          governorate: form.governorate,
+          area: form.area,
+          specialization: form.specialization,
+          subSpecialization: form.subSpecialization,
+          experience: Number(form.experience),
+          about: form.about,
+        },
+      });
+      setDone(true);
+    } catch (err) {
+      setErrorCode(toErrorCode(err));
+    } finally {
+      setLoading(false);
+    }
   };
+
+  if (done) {
+    return (
+      <section className="max-w-xl mx-auto px-4 py-12 flex flex-col items-center gap-6 text-center">
+        <p className="text-xl text-green-700 dark:text-green-400">
+          {t("signup.engineerSuccess")}
+        </p>
+        <Link
+          to="/login"
+          className="px-8 py-3 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700"
+        >
+          {t("nav.login")}
+        </Link>
+      </section>
+    );
+  }
 
   return (
     <section className="max-w-xl mx-auto px-4 py-8">
@@ -90,25 +137,27 @@ export default function EngineerSignupPage() {
       >
         <Group>
           <Field label={t("form.fullName")}>
-            <input className={inputClass} value={form.fullName} onChange={set("fullName")} />
+            <input className={inputClass} value={form.fullName} onChange={set("fullName")} required />
           </Field>
           <BirthDateField onChange={setValue("birthDate")} />
           <Field label={t("form.phone")}>
-            <input type="tel" className={inputClass} value={form.phone} onChange={set("phone")} />
+            <input type="tel" className={inputClass} value={form.phone} onChange={set("phone")} required />
           </Field>
         </Group>
 
         <Group>
           <Field label={t("form.email")}>
-            <input type="email" className={inputClass} value={form.email} onChange={set("email")} />
+            <input type="email" autoComplete="username" className={inputClass} value={form.email} onChange={set("email")} required />
           </Field>
           <Field label={t("form.password")}>
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
                 className={`${inputClass} pe-12`}
                 value={form.password}
                 onChange={set("password")}
+                required
               />
               <button
                 type="button"
@@ -152,17 +201,24 @@ export default function EngineerSignupPage() {
             />
           )}
           <Field label={t("form.experience")}>
-            <input type="number" min="0" className={inputClass} value={form.experience} onChange={set("experience")} />
+            <input type="number" min="0" max="60" className={inputClass} value={form.experience} onChange={set("experience")} required />
           </Field>
           <Field label={t("form.about")}>
-            <textarea rows="4" className={inputClass} value={form.about} onChange={set("about")} />
+            <textarea rows="4" maxLength={1000} className={inputClass} value={form.about} onChange={set("about")} />
           </Field>
           <PhotoField onChange={setValue("photo")} />
         </Group>
 
+        {errorCode && (
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+            {t(`errors.${errorCode}`)}
+          </p>
+        )}
+
         <button
           type="submit"
-          className="px-8 py-3 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700"
+          disabled={loading}
+          className="px-8 py-3 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 disabled:opacity-60"
         >
           {t("form.submit")}
         </button>

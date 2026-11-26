@@ -1,14 +1,17 @@
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import BackButton from "./components/BackButton.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
 import EngineerSignupPage from "./pages/EngineerSignupPage.jsx";
 import ClientSignupPage from "./pages/ClientSignupPage.jsx";
 import DirectoryPage from "./pages/DirectoryPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import FollowPage from "./pages/FollowPage.jsx";
 import { useLanguage } from "./context/LanguageContext.jsx";
+import { useAuth } from "./context/AuthContext.jsx";
 
 function Placeholder({ title }) {
   return (
@@ -20,6 +23,11 @@ function Placeholder({ title }) {
   );
 }
 
+function DashboardPlaceholder() {
+  const { user } = useAuth();
+  return <Placeholder title={user?.fullName ?? ""} />;
+}
+
 function App() {
   const { t } = useLanguage();
 
@@ -29,14 +37,45 @@ function App() {
       <BackButton />
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/engineers" element={<DirectoryPage />} />
-        <Route path="/chatbot" element={<Placeholder title={t("nav.chatbot")} />} />
-        <Route path="/showcase" element={<Placeholder title={t("nav.showcase")} />} />
         <Route path="/follow" element={<FollowPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/login" element={<LoginPage />} />
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/auth/engineer" element={<EngineerSignupPage />} />
         <Route path="/auth/client" element={<ClientSignupPage />} />
+
+        <Route
+          path="/engineers"
+          element={
+            <ProtectedRoute>
+              <DirectoryPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/chatbot"
+          element={
+            <ProtectedRoute>
+              <Placeholder title={t("nav.chatbot")} />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/showcase"
+          element={
+            <ProtectedRoute>
+              <Placeholder title={t("nav.showcase")} />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute roles={["engineer", "admin"]}>
+              <DashboardPlaceholder />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </div>
   );
