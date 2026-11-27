@@ -15,6 +15,17 @@
     "login": "Log in",
     "logout": "Log out"
   },
+  "dashboard": {
+    "adminTitle": "Admin dashboard",
+    "pending": "Pending",
+    "approved": "Approved",
+    "suspended": "Suspended",
+    "approve": "Approve",
+    "suspend": "Suspend",
+    "noEngineers": "No engineers in this status",
+    "engineerPending": "Your account is under review and will appear to clients after admin approval",
+    "engineerApproved": "Your account is approved and visible to clients"
+  },
   "errors": {
     "INVALID_CREDENTIALS": "Incorrect email or password",
     "TOO_MANY_ATTEMPTS": "Too many attempts, please try again shortly",

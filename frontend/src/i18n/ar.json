@@ -8,12 +8,23 @@
   "nav": {
     "home": "الرئيسية",
     "engineers": "المهندسون",
-    "chatbot": " أفنان AI ",
+    "chatbot": "أفنان AI",
     "showcase": "إنجازاتنا",
     "follow": "تابعنا",
     "contact": "تواصل معنا",
     "login": "تسجيل الدخول",
     "logout": "تسجيل الخروج"
+  },
+  "dashboard": {
+    "adminTitle": "لوحة الإدارة",
+    "pending": "قيد المراجعة",
+    "approved": "معتمد",
+    "suspended": "موقوف",
+    "approve": "موافقة",
+    "suspend": "إيقاف",
+    "noEngineers": "لا يوجد مهندسون بهذه الحالة",
+    "engineerPending": "حسابك قيد المراجعة، وسيظهر للعملاء بعد موافقة الإدارة",
+    "engineerApproved": "حسابك معتمد ويظهر للعملاء"
   },
   "errors": {
     "INVALID_CREDENTIALS": "البريد الإلكتروني أو كلمة المرور غير صحيحة",

@@ -8,10 +8,10 @@ import LoginPage from "./pages/LoginPage.jsx";
 import EngineerSignupPage from "./pages/EngineerSignupPage.jsx";
 import ClientSignupPage from "./pages/ClientSignupPage.jsx";
 import DirectoryPage from "./pages/DirectoryPage.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import FollowPage from "./pages/FollowPage.jsx";
 import { useLanguage } from "./context/LanguageContext.jsx";
-import { useAuth } from "./context/AuthContext.jsx";
 
 function Placeholder({ title }) {
   return (
@@ -21,11 +21,6 @@ function Placeholder({ title }) {
       </h1>
     </div>
   );
-}
-
-function DashboardPlaceholder() {
-  const { user } = useAuth();
-  return <Placeholder title={user?.fullName ?? ""} />;
 }
 
 function App() {
@@ -72,7 +67,7 @@ function App() {
           path="/dashboard"
           element={
             <ProtectedRoute roles={["engineer", "admin"]}>
-              <DashboardPlaceholder />
+              <DashboardPage />
             </ProtectedRoute>
           }
         />
