@@ -1,11 +1,9 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { api } from "../api.js";
+import { toErrorCode } from "../errors.js";
 import FancySelect from "../components/FancySelect.jsx";
 import { specializations, governorates, anbarAreas } from "../data/options.js";
-
-// فاضية لحد ما نربط الباك إند ونجيب المهندسين المعتمدين من قاعدة البيانات
-const engineers = [];
 
 export default function DirectoryPage() {
   const { t, lang } = useLanguage();
@@ -15,6 +13,9 @@ export default function DirectoryPage() {
     specialization: "all",
     sub: "all",
   });
+  const [engineers, setEngineers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [errorCode, setErrorCode] = useState("");
 
   const setFilter = (key) => (v) => setFilters({ ...filters, [key]: v });
   const pickSpecialization = (id) =>
@@ -51,13 +52,27 @@ export default function DirectoryPage() {
     })),
   ];
 
-  const results = engineers.filter(
-    (e) =>
-      (filters.governorate === "all" || e.governorate === filters.governorate) &&
-      (filters.area === "all" || e.area === filters.area) &&
-      (filters.specialization === "all" || e.specialization === filters.specialization) &&
-      (filters.sub === "all" || e.sub === filters.sub)
-  );
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    setErrorCode("");
+
+    const params = new URLSearchParams();
+    if (filters.governorate !== "all") params.set("governorate", filters.governorate);
+    if (filters.area !== "all") params.set("area", filters.area);
+    if (filters.specialization !== "all") params.set("specialization", filters.specialization);
+    if (filters.sub !== "all") params.set("subSpecialization", filters.sub);
+    const query = params.toString();
+
+    api(`/engineers${query ? `?${query}` : ""}`)
+      .then((data) => alive && setEngineers(data.engineers))
+      .catch((err) => alive && setErrorCode(toErrorCode(err)))
+      .finally(() => alive && setLoading(false));
+
+    return () => {
+      alive = false;
+    };
+  }, [filters]);
 
   return (
     <section className="max-w-4xl mx-auto px-4 py-8 flex flex-col gap-8">
@@ -94,53 +109,66 @@ export default function DirectoryPage() {
         )}
       </div>
 
-      {results.length === 0 ? (
+      {errorCode && (
+        <p role="alert" className="text-center text-sm text-red-600 dark:text-red-400">
+          {t(`errors.${errorCode}`)}
+        </p>
+      )}
+
+      {!loading && !errorCode && engineers.length === 0 && (
         <p className="text-center text-gray-600 dark:text-gray-400 py-10">
           {t("engineers.noResults")}
         </p>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {results.map((e) => {
-            const area = anbarAreas.find((a) => a.id === e.area);
-            return (
-              <div
-                key={e.id}
-                className="flex flex-col gap-3 rounded-2xl border border-green-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/70 backdrop-blur p-4"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-600 text-xl font-bold text-white">
-                    {name(e).charAt(0)}
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-semibold text-gray-800 dark:text-gray-100">
-                      {name(e)}
-                    </span>
-                    <span className="text-sm text-gray-600 dark:text-gray-400">
-                      {t(`specializations.${e.specialization}`)} · {t(`subSpecializations.${e.sub}`)}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="text-sm text-gray-700 dark:text-gray-300 flex flex-col gap-1">
-                  <span>
-                    {t("form.area")}: {area ? name(area) : ""}
-                  </span>
-                  <span>
-                    {t("form.experience")}: {e.experience}
-                  </span>
-                </div>
-
-                <Link
-                  to="/auth"
-                  className="mt-1 px-4 py-2 rounded-xl bg-green-600 text-center text-white font-semibold hover:bg-green-700"
-                >
-                  {t("engineers.requestBtn")}
-                </Link>
-              </div>
-            );
-          })}
-        </div>
       )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {engineers.map((e) => {
+          const area = anbarAreas.find((a) => a.id === e.area);
+          return (
+            <div
+              key={e._id}
+              className="flex flex-col gap-3 rounded-2xl border border-green-200 dark:border-gray-700 bg-white/70 dark:bg-gray-800/70 backdrop-blur p-4"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-600 text-xl font-bold text-white">
+                  {e.fullName.charAt(0)}
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-semibold text-gray-800 dark:text-gray-100">
+                    {e.fullName}
+                  </span>
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    {t(`specializations.${e.specialization}`)} · {t(`subSpecializations.${e.subSpecialization}`)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="text-sm text-gray-700 dark:text-gray-300 flex flex-col gap-1">
+                <span>
+                  {t("form.area")}: {area ? name(area) : ""}
+                </span>
+                <span>
+                  {t("form.experience")}: {e.experience}
+                </span>
+                {e.about && (
+                  <span className="whitespace-pre-wrap break-words">{e.about}</span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                disabled
+                className="mt-1 flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-green-600 text-white font-semibold opacity-60 cursor-not-allowed"
+              >
+                {t("engineers.requestBtn")}
+                <span className="text-xs rounded-md bg-purple-600 px-2 py-0.5">
+                  {t("soon")}
+                </span>
+              </button>
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }
