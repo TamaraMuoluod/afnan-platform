@@ -8,7 +8,7 @@
   "nav": {
     "home": "الرئيسية",
     "engineers": "المهندسون",
-    "chatbot": "أفنان AI",
+    "chatbot": " أفنان AI ",
     "showcase": "إنجازاتنا",
     "follow": "تابعنا",
     "contact": "تواصل معنا",
@@ -25,6 +25,23 @@
     "noEngineers": "لا يوجد مهندسون بهذه الحالة",
     "engineerPending": "حسابك قيد المراجعة، وسيظهر للعملاء بعد موافقة الإدارة",
     "engineerApproved": "حسابك معتمد ويظهر للعملاء"
+  },
+  "request": {
+    "title": "طلب مهندس",
+    "useLocation": "تحديد موقعي الحالي",
+    "locationOk": "تم تحديد الموقع",
+    "locationFail": "تعذر تحديد الموقع",
+    "description": "وصف المشكلة أو الحديقة",
+    "send": "إرسال الطلب",
+    "sent": "تم إرسال طلبك، وستتواصل معك الإدارة هاتفياً لتأكيد الموعد والتكلفة"
+  },
+  "bookingStatus": {
+    "new": "جديد",
+    "contacted": "تم التواصل",
+    "confirmed": "مؤكد",
+    "in_progress": "قيد التنفيذ",
+    "done": "منتهي",
+    "cancelled": "ملغى"
   },
   "errors": {
     "INVALID_CREDENTIALS": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
@@ -44,7 +61,11 @@
     "INVALID_EXPERIENCE": "سنوات الخبرة غير صحيحة",
     "INVALID_ABOUT": "النبذة طويلة جداً",
     "INVALID_ADDRESS": "اكتب عنوانك بالتفصيل",
-    "EMAIL_EXISTS": "هذا البريد الإلكتروني مسجّل من قبل"
+    "INVALID_DESCRIPTION": "اكتب وصفاً قصيراً لطلبك",
+    "INVALID_LOCATION": "تعذر تحديد الموقع",
+    "INVALID_REQUEST": "حدث خطأ، حاول مرة أخرى",
+    "EMAIL_EXISTS": "هذا البريد الإلكتروني مسجّل من قبل",
+    "ENGINEER_UNAVAILABLE": "هذا المهندس غير متاح حالياً"
   },
   "signup": {
     "clientSuccess": "تم إنشاء حسابك، يمكنك تسجيل الدخول الآن",

@@ -26,6 +26,23 @@
     "engineerPending": "Your account is under review and will appear to clients after admin approval",
     "engineerApproved": "Your account is approved and visible to clients"
   },
+  "request": {
+    "title": "Engineer request",
+    "useLocation": "Use my current location",
+    "locationOk": "Location captured",
+    "locationFail": "Couldn't get your location",
+    "description": "Describe your garden or the problem",
+    "send": "Send request",
+    "sent": "Your request was sent. Our team will call you to confirm the appointment and cost"
+  },
+  "bookingStatus": {
+    "new": "New",
+    "contacted": "Contacted",
+    "confirmed": "Confirmed",
+    "in_progress": "In progress",
+    "done": "Done",
+    "cancelled": "Cancelled"
+  },
   "errors": {
     "INVALID_CREDENTIALS": "Incorrect email or password",
     "TOO_MANY_ATTEMPTS": "Too many attempts, please try again shortly",
@@ -44,7 +61,11 @@
     "INVALID_EXPERIENCE": "Invalid years of experience",
     "INVALID_ABOUT": "The about text is too long",
     "INVALID_ADDRESS": "Enter your detailed address",
-    "EMAIL_EXISTS": "This email is already registered"
+    "INVALID_DESCRIPTION": "Write a short description of your request",
+    "INVALID_LOCATION": "Couldn't get your location",
+    "INVALID_REQUEST": "Something went wrong, please try again",
+    "EMAIL_EXISTS": "This email is already registered",
+    "ENGINEER_UNAVAILABLE": "This engineer is not available right now"
   },
   "signup": {
     "clientSuccess": "Your account has been created, you can log in now",

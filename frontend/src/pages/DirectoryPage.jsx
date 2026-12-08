@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import { api } from "../api.js";
 import { toErrorCode } from "../errors.js";
 import FancySelect from "../components/FancySelect.jsx";
@@ -7,6 +9,9 @@ import { specializations, governorates, anbarAreas } from "../data/options.js";
 
 export default function DirectoryPage() {
   const { t, lang } = useLanguage();
+  const { user } = useAuth();
+  const isClient = user && user.role === "client";
+
   const [filters, setFilters] = useState({
     governorate: "all",
     area: "all",
@@ -155,16 +160,15 @@ export default function DirectoryPage() {
                 )}
               </div>
 
-              <button
-                type="button"
-                disabled
-                className="mt-1 flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-green-600 text-white font-semibold opacity-60 cursor-not-allowed"
-              >
-                {t("engineers.requestBtn")}
-                <span className="text-xs rounded-md bg-purple-600 px-2 py-0.5">
-                  {t("soon")}
-                </span>
-              </button>
+              {isClient && (
+                <Link
+                  to={`/request/${e._id}`}
+                  state={{ name: e.fullName }}
+                  className="mt-1 px-4 py-2 rounded-xl bg-green-600 text-center text-white font-semibold hover:bg-green-700"
+                >
+                  {t("engineers.requestBtn")}
+                </Link>
+              )}
             </div>
           );
         })}

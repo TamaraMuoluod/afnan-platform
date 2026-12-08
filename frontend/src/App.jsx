@@ -9,6 +9,7 @@ import EngineerSignupPage from "./pages/EngineerSignupPage.jsx";
 import ClientSignupPage from "./pages/ClientSignupPage.jsx";
 import DirectoryPage from "./pages/DirectoryPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
+import RequestPage from "./pages/RequestPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
 import FollowPage from "./pages/FollowPage.jsx";
 import { useLanguage } from "./context/LanguageContext.jsx";
@@ -44,6 +45,14 @@ function App() {
           element={
             <ProtectedRoute>
               <DirectoryPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/request/:engineerId"
+          element={
+            <ProtectedRoute roles={["client"]}>
+              <RequestPage />
             </ProtectedRoute>
           }
         />

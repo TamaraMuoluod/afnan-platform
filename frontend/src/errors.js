@@ -16,7 +16,11 @@ export const ERROR_CODES = [
   "INVALID_EXPERIENCE",
   "INVALID_ABOUT",
   "INVALID_ADDRESS",
+  "INVALID_DESCRIPTION",
+  "INVALID_LOCATION",
+  "INVALID_REQUEST",
   "EMAIL_EXISTS",
+  "ENGINEER_UNAVAILABLE",
 ];
 
 // أي رمز غير معروف يتحول لرسالة عامة
